@@ -21,7 +21,7 @@ import java.util.stream.Collectors;
 public class MovieDatabaseProgram
 {
     SearchMethods searchMethods = new SearchMethods();
-    String url = "mongodb+srv://ggenius_db_user:Marre2027@ggenius.sxli0ec.mongodb.net/?retryWrites=true&w=majority";
+    String url = "mongodb+srv://<username>:<Lösenord användare>.sxli0ec.mongodb.net/?retryWrites=true&w=majority";
     MongoClient mongoClient;
     MongoDatabase database;
     MongoCollection<Document> moviesCollection;
