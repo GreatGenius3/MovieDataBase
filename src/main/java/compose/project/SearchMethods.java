@@ -2,6 +2,7 @@ package compose.project;
 
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.Comparator;
 
 public class SearchMethods
 {
@@ -164,6 +165,21 @@ public class SearchMethods
             }
         }
         return false;
+    }
+
+    // 4. Högre ordningens funktion - Skådespelare i film med bästa rating enligt kriterium
+    public List<String> actorsInBestRatedMovieByCriteria(List<Movie> movieList, java.util.function.Function<Movie, Double> ratingFunction)
+    {
+        return movieList.stream()
+                .max(Comparator.comparing(movie -> ratingFunction.apply(movie)))
+                .map(Movie::getCast)
+                .orElseGet(ArrayList::new);
+    }
+
+    // 4. Högre ordningens funktion - Returnerar en funktion som hittar skådespelare baserat på rating-kriterium
+    public java.util.function.Function<List<Movie>, List<String>> createActorFinderByRating(java.util.function.Function<Movie, Double> ratingFunction)
+    {
+        return movieList -> actorsInBestRatedMovieByCriteria(movieList, ratingFunction);
     }
 }
 

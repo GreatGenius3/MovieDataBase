@@ -114,6 +114,8 @@ public class MovieDatabaseProgram
             System.out.println("7. Vad heter den skådis som var med i flest filmer");
             System.out.println("8, Hur många unika språk har filmerna");
             System.out.println("9, Finns det någon title som har mer än en filmtitel");
+            System.out.println("10 Kör alla frågorna med årtal 1975");
+            System.out.println("0 Avsluta");
 
             // Läs nu in ett val från användaren
             Scanner scanner = new Scanner(System.in);
@@ -121,58 +123,73 @@ public class MovieDatabaseProgram
 
             if (choose == 1)
             {
-                findMovieByYear();
+                findMovieByYear(0);
             }
             else if (choose == 2)
             {
-                findLongestMovie();
+                findLongestMovie(0);
             }
             else if (choose == 3)
             {
-                findMovieMostGenres();
+                findMovieMostGenres(0);
             }
             else if (choose == 4)
             {
-                findActorsInMovieHighestIMDB();
+                findActorsInMovieHighestIMDB(0);
             }
             else if (choose == 5)
             {
-                findMovieWithFewestActors();
+                findMovieWithFewestActors(0);
             }
             else if (choose == 6)
             {
-                countActorsInMultipleMovies();
+                countActorsInMultipleMovies(0);
             }
             else if (choose == 7)
             {
-                findActorInMostMovies();
+                findActorInMostMovies(0);
             }
             else if (choose == 8)
             {
-                countUniqueLanguages();
+                countUniqueLanguages(0);
             }
             else if (choose == 9)
             {
-                checkDuplicateTitles();
+                checkDuplicateTitles(0);
             }
             else if (choose == 10)
+            {
+                findMovieByYear(1975);
+                findLongestMovie(1975);
+                findMovieMostGenres(1975);
+                findActorsInMovieHighestIMDB(1975);
+                findMovieWithFewestActors(1975);
+                countActorsInMultipleMovies(1975);
+                findActorInMostMovies(1975);
+                countUniqueLanguages(1975);
+                checkDuplicateTitles(1975);
+            }
+            else if (choose == 0)
             {
                 bQuit = true;
             }
         }
     }
 
-    public void findMovieByYear()
+    public void findMovieByYear(int year)
     {
-        int choose = IntegerInput("Ange ett årtal tex 1975");
+        int choose = year;
+        if (year == 0)
+            choose = IntegerInput("Ange ett årtal tex 1975");
 
         List<Movie> movieList = GetMovieList("year", choose);
 
         Scanner scanner = new Scanner(System.in);
         System.out.println("Hittade: " + searchMethods.howManyMovies(movieList));
-        System.out.print("Vill du skriva ut listan? (j/n): ");
-        String confirmation = scanner.nextLine().trim().toLowerCase();
+        // System.out.print("Vill du skriva ut listan? (j/n): ");
+        // String confirmation = scanner.nextLine().trim().toLowerCase();
 
+        /*
         // Skriver ut alla filmer
         if (confirmation.equals("j") || confirmation.equals("ja"))
         {
@@ -181,41 +198,65 @@ public class MovieDatabaseProgram
                 System.out.println(movie);
             }
         }
+        */
     }
 
-    public void findLongestMovie()
+    public void findLongestMovie(int year)
     {
-        int choose = IntegerInput("Ange ett årtal tex 1975");
+        int choose = year;
+        if (year == 0)
+            choose = IntegerInput("Ange ett årtal tex 1975");
 
         List<Movie> movieList = GetMovieList("year", choose);
 
         System.out.println("Den film som har längst tid från " + choose + " är på " + searchMethods.lengthOfLongestMovie(movieList) + " min");
     }
 
-    public void findMovieMostGenres()
+    public void findMovieMostGenres(int year)
     {
-        int choose = IntegerInput("Ange ett årtal tex 1975");
+        int choose = year;
+        if (year == 0)
+            choose = IntegerInput("Ange ett årtal tex 1975");
 
         List<Movie> movieList = GetMovieList("year", choose);
 
         System.out.println("Antal filmer som hade mest unika genrer år " + choose + ": " + searchMethods.howManyUniqueGenres(movieList));
     }
 
-    public void findActorsInMovieHighestIMDB()
+    public void findActorsInMovieHighestIMDB(int year)
     {
-        int choose = IntegerInput("Ange ett årtal tex 1975");
+        int choose = year;
+        if (year == 0)
+            choose = IntegerInput("Ange ett årtal tex 1975");
 
         List<Movie> movieList = GetMovieList("year", choose);
 
+        // Traditionella metoden (original)
         List<String> actors = searchMethods.actorsInHighestRatedMovie(movieList);
 
         System.out.println("Skådisar som spelade i den film som hade högst imdb-rating år " + choose + ":");
         actors.stream().forEach(actor -> System.out.println("- " + actor));
+
+        // Demonstration av högre ordningens funktion
+        System.out.println("\n--- Demonstration av högre ordningens funktion ---");
+        
+        // Använda den flexibla högre ordningens funktionen med IMDB rating
+        List<String> actorsImdb = searchMethods.actorsInBestRatedMovieByCriteria(movieList, Movie::getImdbRating);
+        System.out.println("Med högre ordningens funktion (IMDB):");
+        actorsImdb.stream().forEach(actor -> System.out.println("- " + actor));
+
+        // Skapa en specifik funktion för att hitta skådespelare baserat på runtime (exempel på flexibilitet)
+        var runtimeActorFinder = searchMethods.createActorFinderByRating(movie -> (double) movie.getRuntime());
+        List<String> actorsLongest = runtimeActorFinder.apply(movieList);
+        System.out.println("\nMed högre ordningens funktion (längsta filmen):");
+        actorsLongest.stream().forEach(actor -> System.out.println("- " + actor));
     }
 
-    public void findMovieWithFewestActors()
+    public void findMovieWithFewestActors(int year)
     {
-        int choose = IntegerInput("Ange ett årtal tex 1975");
+        int choose = year;
+        if (year == 0)
+            choose = IntegerInput("Ange ett årtal tex 1975");
 
         List<Movie> movieList = GetMovieList("year", choose);
 
@@ -240,9 +281,11 @@ public class MovieDatabaseProgram
         System.out.println("Filmen med minst antal skådespelare år " + choose + ":\n " + movieTitle);
     }
 
-    public void countActorsInMultipleMovies()
+    public void countActorsInMultipleMovies(int year)
     {
-        int choose = IntegerInput("Ange ett årtal tex 1975");
+        int choose = year;
+        if (year == 0)
+            choose = IntegerInput("Ange ett årtal tex 1975");
 
         List<Movie> movieList = GetMovieList("year", choose);
 
@@ -269,15 +312,19 @@ public class MovieDatabaseProgram
         System.out.println("Antal skådespelare som var med i mer än en film år " + choose + ": " + count);
     }
 
-    public void findActorInMostMovies()
+    public void findActorInMostMovies(int year)
     {
-        int choose = IntegerInput("Ange ett årtal tex 1975");
+        int choose = year;
+        if (year == 0)
+            choose = IntegerInput("Ange ett årtal tex 1975");
 
         List<Movie> movieList = GetMovieList("year", choose);
 
         /*
         int getMostMovies = searchMethods.amountOfActorsInMoreThanOneMovie(movieList);
          */
+
+        // ELLER
 
         // skapar en stream av filmer
         // filtrerar bort filmer utan skådespelare
@@ -305,15 +352,19 @@ public class MovieDatabaseProgram
         }
     }
 
-    public void countUniqueLanguages()
+    public void countUniqueLanguages(int year)
     {
-        int choose = IntegerInput("Ange ett årtal tex 1975");
+        int choose = year;
+        if (year == 0)
+            choose = IntegerInput("Ange ett årtal tex 1975");
 
         List<Movie> movieList = GetMovieList("year", choose);
 
         /*
         int getunique = searchMethods.allUniqueLanguages(movieList);
          */
+
+        // ELLER
 
         // skapar en stream av filmer
         // filtrerar bort filmer utan språkinformation
@@ -329,15 +380,19 @@ public class MovieDatabaseProgram
         System.out.println("Antal unika språk i filmerna år " + choose + ": " + uniqueLanguages);
     }
 
-    public void checkDuplicateTitles()
+    public void checkDuplicateTitles(int year)
     {
-        int choose = IntegerInput("Ange ett årtal tex 1975");
+        int choose = year;
+        if (year == 0)
+            choose = IntegerInput("Ange ett årtal tex 1975");
 
         List<Movie> movieList = GetMovieList("year", choose);
 
         /*
         boolean getdubble = searchMethods.anyDoubletteTitles(movieList);
         */
+
+        // ELLER
 
         // skapar en stream av filmer
         // extraherar titlarna från filmerna
