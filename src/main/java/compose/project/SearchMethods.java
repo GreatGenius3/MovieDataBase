@@ -4,6 +4,7 @@ import java.util.*;
 import java.util.stream.Collectors;
 import java.util.Comparator;
 
+// Olika sökmetoder
 public class SearchMethods
 {
     // 1. Antal filmer i listan

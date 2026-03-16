@@ -18,6 +18,7 @@ import java.util.Map;
 import java.util.Scanner;
 import java.util.stream.Collectors;
 
+// Klassen MovieDatabaseProgram
 public class MovieDatabaseProgram
 {
     SearchMethods searchMethods = new SearchMethods();
